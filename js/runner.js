@@ -12,7 +12,7 @@ export function runSandboxed(code,tests,{timeout=1800}={}){
     const sendResult = port.postMessage.bind(port);
     port.onmessage = message => {
      const input = message.data;
-     const equal = (a,b) => { try { return JSON.stringify(a) === JSON.stringify(b); } catch { return false; } };
+     const equal = (a,b) => { if (Object.is(a,b)) return true; if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false; if (Array.isArray(a) !== Array.isArray(b)) return false; const ak = Object.keys(a).sort(), bk = Object.keys(b).sort(); return ak.length === bk.length && ak.every((key,index) => key === bk[index] && equal(a[key],b[key])); };
      try {
       const fn = new Function("return (" + input.code + ")")();
       if (typeof fn !== "function") throw new Error("Your submission must define a function.");
