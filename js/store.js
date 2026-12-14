@@ -42,7 +42,7 @@ export function resetProgress(){return freshState()}
 export function createStore(storage=globalThis.localStorage){
  let state=normalizeState(safeParse(storage?.getItem(STORAGE_KEY)));
  const listeners=new Set();
- const persist=()=>{try{storage?.setItem(STORAGE_KEY,JSON.stringify(state))}catch{}};
+ const persist=()=>{try{storage?.setItem(STORAGE_KEY,JSON.stringify(state))}catch(error){void error;}};
  const notify=()=>listeners.forEach(fn=>fn(state));
- return {getState:()=>state,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn)},set(next){state=normalizeState(typeof next==="function"?next(state):next);persist();notify();return state},update(fn){return this.set(fn)},reset(){state=freshState();persist();notify()},setTheme(theme){state={...state,theme:theme==="light"?"light":"dark"};try{storage?.setItem(THEME_KEY,state.theme)}catch{}persist();notify()},dismissBanner(){state={...state,bannerDismissed:true};persist();notify()},hydrateTheme(){try{const theme=storage?.getItem(THEME_KEY);if(theme)state={...state,theme}}catch{}return state.theme}};
+ return {getState:()=>state,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn)},set(next){state=normalizeState(typeof next==="function"?next(state):next);persist();notify();return state},update(fn){return this.set(fn)},reset(){state=freshState();persist();notify()},setTheme(theme){state={...state,theme:theme==="light"?"light":"dark"};try{storage?.setItem(THEME_KEY,state.theme)}catch(error){void error;}persist();notify()},dismissBanner(){state={...state,bannerDismissed:true};persist();notify()},hydrateTheme(){try{const theme=storage?.getItem(THEME_KEY);if(theme)state={...state,theme}}catch(error){void error;}return state.theme}};
 }
