@@ -4,10 +4,10 @@ function iframeBootstrap(){
   window.removeEventListener("message",receiveInit);
   const resultPort=event.ports[0];
   const sendResult=resultPort.postMessage.bind(resultPort);
-  const token=crypto.randomUUID();
+  const token=String(Date.now())+Math.random().toString(36).slice(2);
   const workerSource=[
    "(()=>{",
-   "const token="+JSON.stringify(token)+";",
+   "const token="+JSON.stringify(token)+";const sendWorkerMessage=self.postMessage.bind(self);",
    "self.onmessage=event=>{",
    "const input=event.data;const logs=[];",
    "const safeConsole={log:(...values)=>{try{logs.push(values.map(value=>typeof value==='string'?value:JSON.stringify(value)).join(' ').slice(0,500))}catch{logs.push('[unserializable output]')}},warn:(...values)=>logs.push('WARN: '+values.map(String).join(' ').slice(0,500)),error:(...values)=>logs.push('ERROR: '+values.map(String).join(' ').slice(0,500))};",
@@ -16,8 +16,8 @@ function iframeBootstrap(){
    "const fn=new Function('console','return ('+input.code+')')(safeConsole);",
    "if(typeof fn!=='function')throw new Error('Your submission must define a function.');",
    "const results=input.tests.map(test=>{try{const actual=fn(...test.args);return {name:test.name,passed:equal(actual,test.expected),actual:JSON.stringify(actual)}}catch(error){return {name:test.name,passed:false,error:String(error)}}});",
-   "self.postMessage({token,result:{kind:'skillforge-result',results,logs}});",
-   "}catch(error){self.postMessage({token,result:{kind:'skillforge-error',error:String(error),logs}})}",
+   "sendWorkerMessage({token,result:{kind:'skillforge-result',results,logs}});",
+   "}catch(error){sendWorkerMessage({token,result:{kind:'skillforge-error',error:String(error),logs}})}",
    "};",
    "try{Object.defineProperty(self,'Worker',{value:undefined});Object.defineProperty(self,'SharedWorker',{value:undefined})}catch{}",
    "})();"
@@ -32,7 +32,6 @@ function iframeBootstrap(){
    worker.terminate();
    URL.revokeObjectURL(workerUrl);
    sendResult(result);
-   resultPort.close();
   };
   worker.onmessage=message=>{if(message.data?.token!==token||finished)return;finish(message.data.result)};
   worker.onerror=()=>finish({kind:"skillforge-error",error:"The isolated runner could not execute this submission."});
