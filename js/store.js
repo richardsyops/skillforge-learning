@@ -2,7 +2,7 @@ import { achievements, modules } from "./data.js";
 export const STORAGE_KEY = "skillforge-state-v2";
 export const THEME_KEY = "skillforge-theme-v2";
 export function freshState(){
- return {completedModules:[],activeModule:1,solvedChallenges:[],xp:0,streak:0,lastActiveDate:null,unlockedAchievements:[],theme:"dark",bannerDismissed:false,attempts:{},track:["javascript","dom","typescript"].includes(raw.track)?raw.track:"javascript",createdAt:new Date().toISOString()};
+ return {completedModules:[],activeModule:1,solvedChallenges:[],xp:0,streak:0,lastActiveDate:null,unlockedAchievements:[],theme:"dark",bannerDismissed:false,attempts:{},track:"javascript",createdAt:new Date().toISOString()};
 }
 export function safeParse(value){try{return JSON.parse(value)}catch{return null}}
 export function normalizeState(raw){
@@ -12,14 +12,14 @@ export function normalizeState(raw){
  const solved=Array.isArray(raw.solvedChallenges)?raw.solvedChallenges.filter(id=>typeof id==="string"):[];
  const maxUnlocked=Math.min(6,completed.length+1);
  const active=Number.isInteger(raw.activeModule)&&raw.activeModule>=1&&raw.activeModule<=maxUnlocked?raw.activeModule:maxUnlocked;
- return {...base,...raw,completedModules:[...new Set(completed)].sort((a,b)=>a-b),solvedChallenges:[...new Set(solved)],activeModule:active,xp:Number.isFinite(raw.xp)?Math.max(0,raw.xp):0,streak:Number.isInteger(raw.streak)?Math.max(0,raw.streak):0,unlockedAchievements:Array.isArray(raw.unlockedAchievements)?raw.unlockedAchievements:[],attempts:raw.attempts&&typeof raw.attempts==="object"?raw.attempts:{},theme:raw.theme==="light"?"light":"dark",bannerDismissed:Boolean(raw.bannerDismissed),track:"javascript"};
+ return {...base,...raw,completedModules:[...new Set(completed)].sort((a,b)=>a-b),solvedChallenges:[...new Set(solved)],activeModule:active,xp:Number.isFinite(raw.xp)?Math.max(0,raw.xp):0,streak:Number.isInteger(raw.streak)?Math.max(0,raw.streak):0,unlockedAchievements:Array.isArray(raw.unlockedAchievements)?raw.unlockedAchievements:[],attempts:raw.attempts&&typeof raw.attempts==="object"?raw.attempts:{},theme:raw.theme==="light"?"light":"dark",bannerDismissed:Boolean(raw.bannerDismissed),track:["javascript","dom","typescript"].includes(raw.track)?raw.track:"javascript"};
 }
 export function progressPercent(state){return Math.round(state.completedModules.length/modules.length*100)}
 export function unlockedModuleIds(state){return modules.filter(m=>m.id<=Math.min(6,state.completedModules.length+1)).map(m=>m.id)}
 export function touchStreak(state,date=new Date()){
  const dateKey=value=>value.getFullYear()+"-"+String(value.getMonth()+1).padStart(2,"0")+"-"+String(value.getDate()).padStart(2,"0");const today=dateKey(date);if(state.lastActiveDate===today)return state;
  const yesterday=new Date(date);yesterday.setDate(yesterday.getDate()-1);
- const streak=state.lastActiveDate===yesterday.toISOString().slice(0,10)?state.streak+1:1;
+ const streak=state.lastActiveDate===dateKey(yesterday)?state.streak+1:1;
  return {...state,streak,lastActiveDate:today};
 }
 export function refreshAchievements(state){
