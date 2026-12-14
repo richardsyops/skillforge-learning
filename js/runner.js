@@ -19,8 +19,8 @@ function iframeBootstrap(){
    "self.postMessage({token,result:{kind:'skillforge-result',results,logs}});",
    "}catch(error){self.postMessage({token,result:{kind:'skillforge-error',error:String(error),logs}})}",
    "};",
-   "try{Object.defineProperty(self,'Worker',{value:undefined});Object.defineProperty(self,'SharedWorker',{value:undefined})}catch{}"
-  "})();",
+   "try{Object.defineProperty(self,'Worker',{value:undefined});Object.defineProperty(self,'SharedWorker',{value:undefined})}catch{}",
+   "})();"
   ].join("\n");
   const blob=new Blob([workerSource],{type:"text/javascript"});
   const workerUrl=URL.createObjectURL(blob);
