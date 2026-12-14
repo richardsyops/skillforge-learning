@@ -20,8 +20,8 @@ export function runSandboxed(code,tests,{timeout=1800}={}){
        try { const actual = fn(...test.args); return {name:test.name,passed:equal(actual,test.expected),actual:JSON.stringify(actual)}; }
        catch(error) { return {name:test.name,passed:false,error:String(error)}; }
       });
-      sendResult({kind:"skillforge-result",results});
-     } catch(error) { sendResult({kind:"skillforge-error",error:String(error)}); }
+      sendResult({kind:"skillforge-result",results,logs});
+     } catch(error) { sendResult({kind:"skillforge-error",error:String(error),logs}); }
     };
     port.start();
    };
