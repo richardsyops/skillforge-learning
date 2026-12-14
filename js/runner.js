@@ -45,8 +45,8 @@ export function runSandboxed(code,tests,{timeout=1800}={}){
   frame.setAttribute("sandbox","allow-scripts");
   frame.title="Isolated JavaScript test runner";
   frame.hidden=true;
-  const policy="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; img-src 'none'; style-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none';";
-  frame.srcdoc="<!doctype html><meta http-equiv=\"Content-Security-Policy\" content=\""+policy+"\"><script>("+iframeBootstrap.toString()+")();<\\/script>";
+  const policy="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; connect-src 'none'; img-src 'none'; style-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none';";
+  frame.srcdoc="<!doctype html><meta http-equiv=\"Content-Security-Policy\" content=\""+policy+"\"><script>("+iframeBootstrap.toString()+")();</script>";
   let done=false,channel;
   const finish=result=>{
    if(done)return;
