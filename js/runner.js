@@ -6,6 +6,7 @@ function iframeBootstrap(){
   const sendResult=resultPort.postMessage.bind(resultPort);
   const token=crypto.randomUUID();
   const workerSource=[
+   "(()=>{",
    "const token="+JSON.stringify(token)+";",
    "self.onmessage=event=>{",
    "const input=event.data;const logs=[];",
@@ -19,6 +20,7 @@ function iframeBootstrap(){
    "}catch(error){self.postMessage({token,result:{kind:'skillforge-error',error:String(error),logs}})}",
    "};",
    "try{Object.defineProperty(self,'Worker',{value:undefined});Object.defineProperty(self,'SharedWorker',{value:undefined})}catch{}"
+  "})();",
   ].join("\n");
   const blob=new Blob([workerSource],{type:"text/javascript"});
   const workerUrl=URL.createObjectURL(blob);
