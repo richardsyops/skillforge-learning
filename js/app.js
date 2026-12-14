@@ -6,7 +6,7 @@ const store=createStore();store.hydrateTheme();
 const app=document.querySelector("#app");
 const $=selector=>document.querySelector(selector);
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-let activeChallenge=challenges[0].id;
+let activeChallenge=challenges[0].id;\nlet openLessonId=null;
 let toastTimer;
 function toast(message){let node=$(".toast");if(!node){node=document.createElement("div");node.className="toast";node.setAttribute("role","status");document.body.append(node)}node.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.remove(),2600)}
 function openDialog(id){const dialog=document.getElementById(id);if(dialog&&!dialog.open)dialog.showModal()}
@@ -84,7 +84,7 @@ function render(){
  document.querySelectorAll("[data-tab]").forEach(tab=>{if(tab.dataset.tab===currentRoute())tab.setAttribute("aria-current","page");else tab.removeAttribute("aria-current")});
  const route=currentRoute();
  if(new URLSearchParams(location.search).has("proof")){renderPublicProfile();return}
- if(route.startsWith("lesson/")){renderCurriculum(state);const id=Number(route.split("/")[1]);openLesson(id);return}
+ if(route.startsWith("lesson/")){renderCurriculum(state);const id=Number(route.split("/")[1]);if(!$("#lesson-modal").open||openLessonId!==id)openLesson(id);return}
  if(route==="arena")renderArena(state);else if(route==="stats")renderStats(state);else if(route==="curriculum")renderCurriculum(state);else renderPath(state);
 }
 store.subscribe(render);
