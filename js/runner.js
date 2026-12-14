@@ -3,7 +3,7 @@ export function runSandboxed(code,tests,{timeout=1800}={}){
  return new Promise(resolve=>{
   const frame=document.createElement("iframe");frame.setAttribute("sandbox","allow-scripts");frame.title="Isolated JavaScript test runner";frame.hidden=true;
   const payload=JSON.stringify({code:String(code),tests});
-  frame.srcdoc=`<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; style-src 'none';"><script>
+  frame.srcdoc=`<!doctype html><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; connect-src 'none'; img-src 'none'; style-src 'none';"><script>
   const input=${payload};
   const equal=(a,b)=>{try{return JSON.stringify(a)===JSON.stringify(b)}catch{return false}};
   try{
