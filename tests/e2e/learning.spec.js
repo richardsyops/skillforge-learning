@@ -9,6 +9,8 @@ test("passing module 03 unlocks module 04 and updates progress",async({page})=>{
  await expect(page.locator("#lesson-complete-slot .success-note")).toContainText("140 XP earned");
  await page.getByRole("button",{name:/Complete Module & Unlock Next/}).click();
  await expect(page.locator("#lesson-title")).toHaveText("Arrays & Objects");
+ await expect(page.locator(".progress-copy strong")).toHaveText("3 of 6 modules complete");
+ await expect(page.locator(".progress-value")).toHaveText("50%");
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("skillforge-state-v2")));
  expect(saved.completedModules).toEqual([1,2,3]);expect(saved.activeModule).toBe(4);expect(saved.xp).toBe(360);
 });
@@ -47,4 +49,15 @@ test("tabs, theme and banner dismissal persist across reload",async({page})=>{
  await expect(page.locator("#product-banner")).toBeHidden();
  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
  await expect(page.locator('[data-tab="stats"]')).toHaveAttribute("aria-current","page");
+});
+
+test("preview tracks are selectable and persist without changing core progress",async({page})=>{
+ await page.goto("/#/path");
+ await page.locator("#track-select").selectOption("dom");
+ await expect(page.getByRole("heading",{name:"DOM Mastery curriculum preview"})).toBeVisible();
+ await page.reload();
+ await expect(page.locator("#track-select")).toHaveValue("dom");
+ await expect(page.getByRole("heading",{name:"DOM Mastery curriculum preview"})).toBeVisible();
+ await page.locator("#track-select").selectOption("javascript");
+ await expect(page.getByRole("heading",{name:"Pick up where you left off"})).toBeVisible();
 });
