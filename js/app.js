@@ -1,5 +1,5 @@
 import {modules,tracks,challenges,achievements} from "./data.js";
-import {createStore,progressPercent,unlockedModuleIds,completeModule,solveChallenge,recordAttempt,refreshAchievements} from "./store.js";
+import {createStore,progressPercent,unlockedModuleIds,completeModule,solveChallenge,recordAttempt} from "./store.js";
 import {runSandboxed} from "./runner.js";
 
 const store=createStore();store.hydrateTheme();
