@@ -13,8 +13,10 @@ export function runSandboxed(code,tests,{timeout=1800}={}){
     port.onmessage = message => {
      const input = message.data;
      const equal = (a,b) => { if (Object.is(a,b)) return true; if (a === null || b === null || typeof a !== "object" || typeof b !== "object") return false; if (Array.isArray(a) !== Array.isArray(b)) return false; const ak = Object.keys(a).sort(), bk = Object.keys(b).sort(); return ak.length === bk.length && ak.every((key,index) => key === bk[index] && equal(a[key],b[key])); };
+     const logs = [];
+     const safeConsole = {log:(...values)=>logs.push(values.map(value=>typeof value==="string"?value:JSON.stringify(value)).join(" ")),warn:(...values)=>logs.push("WARN: "+values.join(" ")),error:(...values)=>logs.push("ERROR: "+values.join(" "))};
      try {
-      const fn = new Function("return (" + input.code + ")")();
+      const fn = new Function("console","return (" + input.code + ")")(safeConsole);
       if (typeof fn !== "function") throw new Error("Your submission must define a function.");
       const results = input.tests.map(test => {
        try { const actual = fn(...test.args); return {name:test.name,passed:equal(actual,test.expected),actual:JSON.stringify(actual)}; }
