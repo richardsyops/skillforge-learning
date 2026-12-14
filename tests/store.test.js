@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {createStore,STORAGE_KEY,THEME_KEY,completeModule,progressPercent,unlockedModuleIds,solveChallenge,refreshAchievements} from "../js/store.js";
+import {createStore,STORAGE_KEY,THEME_KEY,completeModule,progressPercent,unlockedModuleIds,solveChallenge,refreshAchievements,touchStreak} from "../js/store.js";
 class MemoryStorage{constructor(){this.data=new Map()}getItem(key){return this.data.has(key)?this.data.get(key):null}setItem(key,value){this.data.set(key,String(value))}removeItem(key){this.data.delete(key)}}
 test("module progression unlocks the next module and updates progress",()=>{
  let state={completedModules:[],activeModule:1,xp:0,streak:0,lastActiveDate:null,solvedChallenges:[],unlockedAchievements:[],attempts:{},theme:"dark"};
@@ -34,4 +34,12 @@ test("theme preference persists separately and survives a fresh store",()=>{
 test("achievement refresh does not duplicate unlocked badges",()=>{
  let state={completedModules:[1],activeModule:2,xp:100,streak:1,lastActiveDate:"2026-12-14",solvedChallenges:[],unlockedAchievements:["first-variable"],attempts:{},theme:"dark"};
  state=refreshAchievements(state);assert.equal(state.unlockedAchievements.filter(id=>id==="first-variable").length,1);
+});
+
+test("daily streak increments on the next local day and resets after a gap",()=>{
+ const prior={completedModules:[],activeModule:1,solvedChallenges:[],xp:0,streak:3,lastActiveDate:"2026-12-13",unlockedAchievements:[],attempts:{},theme:"dark",bannerDismissed:false,track:"javascript"};
+ const next=touchStreak(prior,new Date(2026,11,14,12,0,0));
+ assert.equal(next.streak,4);assert.equal(next.lastActiveDate,"2026-12-14");
+ const same=touchStreak(next,new Date(2026,11,14,18,0,0));assert.equal(same.streak,4);
+ const gap=touchStreak(next,new Date(2026,11,16,12,0,0));assert.equal(gap.streak,1);
 });
