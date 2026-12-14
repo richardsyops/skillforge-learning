@@ -61,3 +61,12 @@ test("preview tracks are selectable and persist without changing core progress",
  await page.locator("#track-select").selectOption("javascript");
  await expect(page.getByRole("heading",{name:"Pick up where you left off"})).toBeVisible();
 });
+
+test("curriculum lesson deep links open the intended workspace",async({page})=>{
+ await page.goto("/#/lesson/3");
+ await expect(page.locator("#lesson-modal")).toBeVisible();
+ await expect(page.locator("#lesson-title")).toHaveText("Functions & Scope");
+ await page.locator("#lesson-code").fill("function calculateTotal(price, quantity) { return price * quantity; }");
+ await page.locator("#lesson-run").click();
+ await expect(page.locator("#lesson-complete-slot .success-note")).toContainText("140 XP earned");
+});
