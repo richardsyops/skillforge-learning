@@ -23,6 +23,7 @@ function renderPath(state){
  $("#track-select").addEventListener("change",event=>{if(event.target.value!=="javascript"){event.target.value="javascript";toast("That bonus track is a preview. JavaScript Core is the active path.")}});
 }
 function openLesson(id){
+ openLessonId=id;
  const state=store.getState();const module=modules.find(item=>item.id===id);if(!module)return;
  if(!unlockedModuleIds(state).includes(id)&&!state.completedModules.includes(id)){toast("Complete the previous module to unlock this lesson.");return}
  if(!state.completedModules.includes(id)&&state.activeModule!==id)store.set(s=>({...s,activeModule:id}));
