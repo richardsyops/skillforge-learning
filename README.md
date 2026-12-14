@@ -16,7 +16,7 @@ Open http://localhost:8080.
 
 ## Quality commands
 
-- `npm run lint` — parse-check every application JavaScript module.
+- `npm run lint` — run ESLint's recommended correctness rules against the browser modules.
 - `npm run typecheck` — confirms TypeScript is not applicable; this project intentionally remains vanilla JavaScript.
 - `npm test` — Node's built-in test runner checks progression, XP, achievements and persistence.
 - `npm run test:e2e` — Playwright browser tests for module and challenge assessments, navigation, theme and persistence.
