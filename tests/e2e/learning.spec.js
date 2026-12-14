@@ -1,6 +1,6 @@
 import {test,expect} from "@playwright/test";
 const seededState={completedModules:[1,2],activeModule:3,solvedChallenges:[],xp:220,streak:2,lastActiveDate:"2026-12-13",unlockedAchievements:["first-variable","loop-architect"],theme:"dark",bannerDismissed:false,attempts:{},track:"javascript"};
-test.beforeEach(async({page})=>{await page.addInitScript(state=>localStorage.setItem("skillforge-state-v2",JSON.stringify(state)),seededState)});
+test.beforeEach(async({page})=>{await page.addInitScript(state=>if(!localStorage.getItem("skillforge-state-v2"))localStorage.setItem("skillforge-state-v2",JSON.stringify(state)),seededState)});
 test("passing module 03 unlocks module 04 and updates progress",async({page})=>{
  await page.goto("/#/path");await page.locator('[data-module="3"]').click();
  await expect(page.locator("#lesson-title")).toHaveText("Functions & Scope");
