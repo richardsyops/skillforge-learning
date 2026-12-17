@@ -45,7 +45,7 @@ export function workbenchMarkup(state, modules, tracks, unlockedModuleIds, progr
   const snippet=snippetMarkup(snippets[active.id-1]);
   const code=esc(drafts[active.id]||active.starter);
   const trackPicker='<div class="track-select-wrap"><label for="track-select">ACTIVE TRACK</label><select class="track-select" id="track-select">'+options+'</select></div>';
-  return '<div class="workbench-grid">'+
+  return '<div class="workbench-intro"><span class="eyebrow">YOUR LEARNING PATH</span><h1>Pick up where you left off</h1><p>Build JavaScript fluency one verified module at a time.</p></div><div class="workbench-grid">'+
     '<aside class="learning-pane"><div class="pane-heading"><div><span class="eyebrow">CORE PIPELINE</span><h2>Learning Path</h2></div><span class="pane-count">'+doneCount+'/6</span></div>'+trackPicker+
     '<div class="module-rail-list">'+nodes+'</div>'+
     '<div class="overall-progress"><div class="progress-copy"><strong>Overall Progress</strong><b>'+percent+'%</b></div><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div><small>'+(percent===100?"Core path shipped. Keep building.":"One focused lesson at a time. Keep the streak alive.")+'</small></div></aside>'+
