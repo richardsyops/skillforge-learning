@@ -106,6 +106,7 @@ function renderPublicProfile(){
 function render(){
  const state=store.getState();document.documentElement.dataset.theme=state.theme;
  $("#theme-toggle").textContent=state.theme==="dark"?"☼":"☾";
+ $("#theme-toggle-mobile").textContent=state.theme==="dark"?"☼":"☾";
  $("#product-banner").classList.toggle("hidden",state.bannerDismissed);
  document.querySelectorAll("[data-tab]").forEach(tab=>{if(tab.dataset.tab===currentRoute())tab.setAttribute("aria-current","page");else tab.removeAttribute("aria-current")});
  document.querySelectorAll("[data-rail]").forEach(tab=>{if(tab.dataset.rail===currentRoute())tab.setAttribute("aria-current","page");else tab.removeAttribute("aria-current")});
@@ -116,7 +117,9 @@ function render(){
 }
 store.subscribe(render);
 window.addEventListener("hashchange",render);
-$("#theme-toggle").onclick=()=>store.setTheme(store.getState().theme==="dark"?"light":"dark");
+const toggleTheme=()=>store.setTheme(store.getState().theme==="dark"?"light":"dark");
+$("#theme-toggle").onclick=toggleTheme;
+$("#theme-toggle-mobile").onclick=toggleTheme;
 $("#banner-dismiss").onclick=()=>store.dismissBanner();
 $("#how-open").onclick=()=>openDialog("how-modal");
 $("#profile-open").onclick=openProfile;
