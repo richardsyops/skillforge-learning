@@ -80,6 +80,6 @@ test("developer cockpit keyboard shortcuts navigate and run challenge tests",asy
  await page.keyboard.press("2");
  await expect(page).toHaveURL(/arena$/);
  await page.locator("#challenge-code").fill("function keepLarge(numbers) { return numbers.filter(number => number > 10); }");
- await page.locator("#challenge-code").press("Control+Enter");
+ await page.locator("#challenge-code").focus();\n await page.keyboard.down("Control");\n await page.keyboard.press("Enter");\n await page.keyboard.up("Control");
  await expect(page.locator("#challenge-test-count")).toContainText("3/3 PASSED");
 });
