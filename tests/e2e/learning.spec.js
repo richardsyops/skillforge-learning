@@ -33,7 +33,6 @@ test("arena runner shows failing test cases and gives no reward",async({page})=>
  await page.goto("/#/arena");
  await page.locator("#challenge-code").fill("function keepLarge(numbers) { return numbers; }");
  await page.locator("#challenge-run").click();
- await expect(page.locator("html")).toHaveAttribute("data-last-editor-run","true|true");
  await expect(page.locator("#challenge-test-count")).toContainText("0/3 PASSED");
  await expect(page.locator("#challenge-success")).toBeEmpty();
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("skillforge-state-v2")));
@@ -86,5 +85,6 @@ test("developer cockpit keyboard shortcuts navigate and run challenge tests",asy
  await page.keyboard.press("Enter");
  await page.keyboard.up("Control");
  await expect(page.locator("html")).toHaveAttribute("data-last-editor-key","challenge-code|Enter|Enter|true|false");
+ await expect(page.locator("html")).toHaveAttribute("data-last-editor-run","true|true");
  await expect(page.locator("#challenge-test-count")).toContainText("3/3 PASSED");
 });
