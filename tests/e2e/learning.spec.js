@@ -77,7 +77,7 @@ test("developer cockpit keyboard shortcuts navigate and launch the active module
  await expect(page.locator("#hud-xp")).toHaveText("220 XP");
  await page.keyboard.press("Enter");
  await expect(page.locator("#lesson-modal")).toBeVisible();
- await page.locator("#lesson-close").click();
+ await page.locator('[data-close="lesson-modal"]').click();
  await page.keyboard.press("3");
  await expect(page).toHaveURL(/stats$/);
  await page.keyboard.press("2");
