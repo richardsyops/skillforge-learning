@@ -51,7 +51,7 @@ function decorateEditors(){
    editor.before(shell);shell.append(gutter,editor);
   }
   const gutter=shell.querySelector(".editor-gutter");
-  const paint=()=>{const lines=Math.max(1,editor.value.split("\n").length);gutter.textContent=Array.from({length:lines},(_,i)=>String(i+1)).join("\n")};
+  const paint=()=>{const lines=Math.max(1,editor.value.split("\n").length),value=Array.from({length:lines},(_,i)=>String(i+1)).join("\n");if(gutter.textContent!==value)gutter.textContent=value};
   if(!editor.dataset.gutterReady){
    editor.dataset.gutterReady="true";
    editor.addEventListener("input",paint);
