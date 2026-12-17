@@ -43,12 +43,12 @@ test("tabs, theme and banner dismissal persist across reload",async({page})=>{
  await page.locator("#banner-dismiss").click();
  await page.locator("#theme-toggle").click();
  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
- await page.locator('[data-tab="stats"]').click();
+ await page.locator('[data-rail="stats"]').click();
  await expect(page).toHaveURL(/stats$/);
  await page.reload();
  await expect(page.locator("#product-banner")).toBeHidden();
  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
- await expect(page.locator('[data-tab="stats"]')).toHaveAttribute("aria-current","page");
+ await expect(page.locator('[data-rail="stats"]')).toHaveAttribute("aria-current","page");
 });
 
 test("preview tracks are selectable and persist without changing core progress",async({page})=>{
@@ -64,8 +64,8 @@ test("preview tracks are selectable and persist without changing core progress",
 
 test("curriculum lesson deep links open the intended workspace",async({page})=>{
  await page.goto("/#/lesson/3");
- await expect(page.locator("#lesson-modal")).toBeVisible();
- await expect(page.locator("#lesson-title")).toHaveText("Functions & Scope");
+ await expect(page.locator("#lesson-workbench")).toBeVisible();
+ await expect(page.locator("#lesson-dialog-title")).toHaveText("Functions & Scope");
  await page.locator("#lesson-code").fill("function calculateTotal(price, quantity) { return price * quantity; }");
  await page.locator("#lesson-run").click();
  await expect(page.locator("#lesson-complete-slot .success-note")).toContainText("140 XP earned");
@@ -76,8 +76,7 @@ test("developer cockpit keyboard shortcuts navigate and launch the active module
  await expect(page.locator("#hud-level")).toHaveText("LVL 1");
  await expect(page.locator("#hud-xp")).toHaveText("220 XP");
  await page.keyboard.press("Enter");
- await expect(page.locator("#lesson-modal")).toBeVisible();
- await page.locator('[data-close="lesson-modal"]').click();
+ await expect(page.locator("#lesson-workbench")).toBeVisible();
  await page.keyboard.press("3");
  await expect(page).toHaveURL(/stats$/);
  await page.keyboard.press("2");
