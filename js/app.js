@@ -18,7 +18,6 @@ function currentRoute(){return location.hash.startsWith("#/")?location.hash.slic
 function pageHead(kicker,title,subtitle,actions=""){return `<header class="page-head"><div><span class="eyebrow">${kicker}</span><h1>${title}</h1><p>${subtitle}</p></div><div class="page-actions">${actions}</div></header>`}
 function progressBlock(state){const percent=progressPercent(state);return `<section class="progress-card"><div class="progress-copy"><strong>${state.completedModules.length} of 6 modules complete</strong><span>Keep moving. Every passed lesson adds to your proof of work.</span></div><div class="progress-value">${percent}%</div><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div></section>`}
 function renderPath(state){
- const unlocked=unlockedModuleIds(state);
  const options=tracks.map(track=>"<option value=\""+track.id+"\" "+(track.id===state.track?"selected":"")+">"+track.name+" · "+track.status+"</option>").join("");
  const picker="<div class=\"track-row\"><div><label for=\"track-select\">LEARNING TRACK</label><div class=\"track-note\">JavaScript Core is active. Bonus tracks are previews.</div></div><select class=\"track-select\" id=\"track-select\">"+options+"</select></div>";
  if(state.track!=="javascript"){
