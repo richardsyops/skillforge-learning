@@ -31,15 +31,15 @@ function decoratePath(){
   const module=modules[index];if(!module)return;
   const doneNow=state.completedModules?.includes(module.id),active=!doneNow&&module.id===(state.activeModule||1);
   const status=card.querySelector(".status-tag");
-  if(active&&status){status.textContent="● IN PROGRESS";status.classList.add("module-status-live")}
-  if(!doneNow&&module.id>(state.completedModules?.length||0)+1&&status)status.textContent="LOCKED // REQ "+String(module.id-1).padStart(2,"0");
+  if(active&&status){if(status.textContent!=="● IN PROGRESS")status.textContent="● IN PROGRESS";status.classList.add("module-status-live")}
+  if(!doneNow&&module.id>(state.completedModules?.length||0)+1&&status){const lockLabel="LOCKED // REQ "+String(module.id-1).padStart(2,"0");if(status.textContent!==lockLabel)status.textContent=lockLabel}
   if(active&&!card.querySelector(".module-preview")){
    const preview=document.createElement("pre");preview.className="module-preview";preview.setAttribute("aria-label","Starter code preview");
    preview.textContent=snippets[module.id-1];card.querySelector(".module-info")?.append(preview);
   }
   const meta=card.querySelector(".module-meta");if(meta&&!meta.querySelector(".xp-tag")){const xp=document.createElement("span");xp.className="tag xp-tag";xp.textContent="+"+module.xp+" XP";meta.append(xp)}
   const cta=card.querySelector(".module-cta .button.primary");
-  if(active&&cta){cta.innerHTML='Practice this module <span aria-hidden="true">→</span> <kbd>↵</kbd>'}
+  if(active&&cta){const label='Practice this module <span aria-hidden="true">→</span> <kbd>↵</kbd>';if(cta.innerHTML!==label)cta.innerHTML=label}
  });
 }
 function decorateEditors(){
