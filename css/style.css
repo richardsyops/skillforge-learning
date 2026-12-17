@@ -21,7 +21,7 @@ html[data-theme=light] body{background-image:radial-gradient(circle at 50% 0%,rg
 .progress-value{color:var(--warn)}.progress-fill{background:linear-gradient(90deg,#059669,#34d399)}
 .track-row label,.tag,.time-tag,.status-tag{font-family:"JetBrains Mono",monospace;letter-spacing:.055em}
 .module-list{position:relative;gap:9px;padding-left:0}
-.module-list:before{content:"";position:absolute;left:17px;top:20px;bottom:24px;width:2px;background:linear-gradient(to bottom,#10b981 0 calc(var(--completed-count,0)*1px),rgba(148,163,184,.2) 0);opacity:.9;z-index:0}
+.module-list:before{content:"";position:absolute;left:17px;top:20px;bottom:24px;width:2px;background:linear-gradient(to bottom,#10b981 0 var(--completed-progress,0%),rgba(148,163,184,.2) var(--completed-progress,0%) 100%);opacity:.9;z-index:0}
 .module-card{position:relative;z-index:1;grid-template-columns:42px minmax(0,1fr) auto;background:var(--surface);padding:17px 18px}
 .module-card.active{border-color:rgba(16,185,129,.52);box-shadow:0 0 0 1px rgba(16,185,129,.12),0 0 32px rgba(16,185,129,.075),inset 0 1px 0 rgba(255,255,255,.06)}
 .module-card.active .module-index{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.35)}
