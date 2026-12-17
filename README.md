@@ -34,3 +34,15 @@ Progress, attempts, streak, achievements and theme are stored in localStorage. T
 ## Scope
 
 JavaScript Core is the active track. DOM Mastery and TypeScript Basics are labelled previews until their lesson content and assessments are authored.
+
+## Developer workbench
+
+The Skill Path uses a responsive Bento developer-workbench layout:
+
+- Desktop navigation is a slim icon rail with numbered keyboard shortcuts; smaller screens use the horizontal tab bar.
+- The learning pipeline, active lesson workbench and learner telemetry sit in three coordinated columns on desktop.
+- Lessons run inline with a staged brief, editable JavaScript, line-number gutter, sandbox output, automated verification checklist and explicit module completion.
+- Progress rings, skill-readiness bars, streak and XP telemetry update from the existing browser state.
+- Light/dark themes, profile snapshots, local data backup and the existing `skillforge-state-v2` storage key are retained.
+
+The lesson and challenge runners continue to execute learner code in the isolated, opaque-origin iframe. The interface does not send submissions to a server.
