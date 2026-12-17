@@ -8,7 +8,7 @@ const snippets = [
 ];
 const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function snippetMarkup(value) {
-  const tokenPattern = /(\/\/.*|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'|\\b(?:const|let|function|return|if)\\b|\\b\\d+\\b)/g;
+  const tokenPattern = /(\/\/.*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:const|let|function|return|if)\b|\b\d+\b)/g;
   return String(value).split("\n").map((line,index) => {
     let html = "";
     let cursor = 0;
@@ -19,7 +19,7 @@ function snippetMarkup(value) {
       const safeToken = esc(token);
       if (token.startsWith("//")) html += '<span class="syntax-comment">' + safeToken + '</span>';
       else if (token.startsWith('"') || token.startsWith("'")) html += '<span class="syntax-string">' + safeToken + '</span>';
-      else if (/^\\d+$/.test(token)) html += '<span class="syntax-number">' + safeToken + '</span>';
+      else if (/^\d+$/.test(token)) html += '<span class="syntax-number">' + safeToken + '</span>';
       else html += '<span class="syntax-key">' + safeToken + '</span>';
       cursor = start + token.length;
     }
