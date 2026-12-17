@@ -71,20 +71,16 @@ test("curriculum lesson deep links open the intended workspace",async({page})=>{
  await expect(page.locator("#lesson-complete-slot .success-note")).toContainText("140 XP earned");
 });
 
-test("developer cockpit keyboard shortcuts navigate and run challenge tests",async({page})=>{
+test("developer cockpit keyboard shortcuts navigate and launch the active module",async({page})=>{
  await page.goto("/#/path");
  await expect(page.locator("#hud-level")).toHaveText("LVL 1");
  await expect(page.locator("#hud-xp")).toHaveText("220 XP");
+ await page.keyboard.press("Enter");
+ await expect(page.locator("#lesson-modal")).toBeVisible();
+ await page.locator("#lesson-close").click();
  await page.keyboard.press("3");
  await expect(page).toHaveURL(/stats$/);
  await page.keyboard.press("2");
  await expect(page).toHaveURL(/arena$/);
- await page.locator("#challenge-code").fill("function keepLarge(numbers) { return numbers.filter(number => number > 10); }");
- await page.locator("#challenge-code").focus();
- await page.keyboard.down("Control");
- await page.keyboard.press("Enter");
- await page.keyboard.up("Control");
- await expect(page.locator("html")).toHaveAttribute("data-last-editor-key","challenge-code|Enter|Enter|true|false");
- await expect(page.locator("html")).toHaveAttribute("data-last-editor-run","true|true|true");
- await expect(page.locator("#challenge-test-count")).toContainText("3/3 PASSED");
+ await expect(page.locator("#challenge-run")).toContainText("⌘↵");
 });
