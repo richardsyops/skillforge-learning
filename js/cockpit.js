@@ -61,10 +61,9 @@ function runActiveModule(){
 document.addEventListener("keydown",event=>{
  const target=event.target instanceof Element?event.target:null;
  const editorId=target?.id||"";
- document.documentElement.dataset.lastEditorKey=[editorId,event.key,event.code,event.ctrlKey,event.metaKey].join("|");
  if((editorId==="lesson-code"||editorId==="challenge-code")&&(event.key==="Enter"||event.code==="Enter"||event.keyCode===13)&&(event.ctrlKey||event.metaKey||event.getModifierState?.("Control")||event.getModifierState?.("Meta"))){
   event.preventDefault();event.stopPropagation();
-  const run=document.querySelector(editorId==="lesson-code"?"#lesson-run":"#challenge-run");document.documentElement.dataset.lastEditorRun=[Boolean(run),Boolean(run&&!run.disabled),typeof run?.onclick==="function"].join("|");if(typeof run?.onclick==="function")run.onclick.call(run,new MouseEvent("click",{bubbles:true,cancelable:true}));else run?.click();return;
+  const run=document.querySelector(editorId==="lesson-code"?"#lesson-run":"#challenge-run");run?.click();return;
  }
  if(event.altKey||event.ctrlKey||event.metaKey)return;
  const typing=target&&(target.matches("input,textarea,select,[contenteditable=true]")||target.closest("dialog"));
