@@ -116,7 +116,7 @@ test("starter preview syntax tokens render as markup without leaking class attri
  const previewText=await preview.innerText();
  expect(previewText).not.toContain("syntax-key");
  expect(previewText).not.toContain('class="');
- expect(await preview.locator("code").evaluate(node=>node.innerHTML)).not.toContain("&gt;const");
+ expect(await preview.locator("code").first().evaluate(node=>node.innerHTML)).not.toContain("&gt;const");
 });
 
 test("track picker and document remain unclipped across desktop tablet and mobile widths",async({page})=>{
