@@ -2,16 +2,16 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151c"><meta name="description" content="Learn JavaScript by building, testing and proving practical skills with SkillForge.">
+<meta name="theme-color" content="#08090c"><meta name="description" content="Learn JavaScript by building, testing and proving practical skills with SkillForge.">
 <title>SkillForge — Learn by building</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2388c8ff'/%3E%3Cpath d='M14 46 25 18h8L22 46zm16 0 11-28h8L38 46z' fill='%23101c27'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Cpath d='M14 46 25 18h8L22 46zm16 0 11-28h8L38 46z' fill='%23101c27'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="app-shell">
-<header class="topbar"><a class="brand" href="#/path" aria-label="SkillForge home"><span class="brand-mark">S</span><span>SkillForge</span></a><div class="topbar-actions"><span class="level-chip"><span class="status-dot"></span> JavaScript Core</span><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">☼</button><button class="avatar-button" id="profile-open" type="button" aria-label="Open learner profile">R</button></div></header>
+<header class="topbar"><a class="brand" href="#/path" aria-label="SkillForge home"><span class="brand-mark">S</span><span>SkillForge</span></a><div class="topbar-actions"><span class="level-chip"><span class="status-dot"></span> JavaScript Core</span><span class="hud-pill level" id="hud-level">LVL 1</span><span class="hud-pill xp" id="hud-xp">0 XP</span><span class="hud-pill streak" id="hud-streak">0d STREAK 🔥</span><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">☼</button><button class="avatar-button" id="profile-open" type="button" aria-label="Open learner profile">R</button></div></header>
 <section class="product-banner" id="product-banner"><div><span class="banner-kicker">THE LEARNING LOOP</span><p><strong>What this product does</strong> — SkillForge turns JavaScript practice into visible proof: learn a concept, solve a real task, and build a record of what you can do.</p></div><div class="banner-actions"><button class="text-button" id="how-open" type="button">How it works <span aria-hidden="true">↗</span></button><button class="icon-button banner-close" id="banner-dismiss" type="button" aria-label="Dismiss banner">×</button></div></section>
 <nav class="tabs" aria-label="Main navigation"><a href="#/path" data-tab="path">Skill Path</a><a href="#/arena" data-tab="arena">Code Challenge Arena</a><a href="#/stats" data-tab="stats">Achievements &amp; Stats</a><a href="#/curriculum" data-tab="curriculum">Curriculum</a></nav>
 <main id="app" tabindex="-1" aria-live="polite"></main>
@@ -22,5 +22,5 @@
 <dialog class="modal" id="lesson-modal"><div class="modal-head"><div><span class="eyebrow" id="lesson-number">MODULE 01</span><h2 id="lesson-title">Lesson workspace</h2></div><button class="icon-button" data-close="lesson-modal" aria-label="Close dialog">×</button></div><div id="lesson-content"></div></dialog>
 <dialog class="modal modal-wide" id="challenge-modal"><div class="modal-head"><div><span class="eyebrow" id="challenge-number">CHALLENGE</span><h2 id="challenge-title">Challenge workspace</h2></div><button class="icon-button" data-close="challenge-modal" aria-label="Close dialog">×</button></div><div id="challenge-content"></div></dialog>
 <dialog class="modal" id="reset-modal"><div class="modal-head"><div><span class="eyebrow">DEMO CONTROLS</span><h2>Reset SkillForge?</h2></div><button class="icon-button" data-close="reset-modal" aria-label="Close dialog">×</button></div><p class="muted">This clears module progress, challenge attempts, XP, streak and achievements on this device. Your theme preference is kept.</p><div class="button-row"><button class="button secondary" data-close="reset-modal">Keep progress</button><button class="button danger" id="confirm-reset">Reset progress</button></div></dialog>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/app.js"></script><script type="module" src="js/cockpit.js"></script>
 <script defer src="js/lab-backup.js" data-app="skillforge" data-prefix="skillforge"></script></body></html>
