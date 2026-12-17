@@ -84,6 +84,6 @@ test("developer cockpit keyboard shortcuts navigate and run challenge tests",asy
  await page.keyboard.down("Control");
  await page.keyboard.press("Enter");
  await page.keyboard.up("Control");
- await expect(page.locator("html")).toHaveAttribute("data-last-editor-key",/challenge-code/);
+ await expect(page.locator("html")).toHaveAttribute("data-last-editor-key","challenge-code|Enter|Enter|true|false");
  await expect(page.locator("#challenge-test-count")).toContainText("3/3 PASSED");
 });
