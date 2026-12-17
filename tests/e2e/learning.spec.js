@@ -106,6 +106,7 @@ test("bento layout adapts from desktop rail to mobile tabs without horizontal ov
 
 test("starter preview syntax tokens render as markup without leaking class attributes",async({page})=>{
  await page.goto("/#/path");
+ await page.locator('[data-module="1"]').click();
  const preview=page.locator(".active-snippet");
  await expect(preview.locator(".syntax-key")).toHaveText(["const","const"]);
  await expect(preview.locator(".syntax-key").first()).toHaveAttribute("class","syntax-key");
