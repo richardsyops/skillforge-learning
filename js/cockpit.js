@@ -37,7 +37,7 @@ function decoratePath(){
    const preview=document.createElement("pre");preview.className="module-preview";preview.setAttribute("aria-label","Starter code preview");
    preview.textContent=snippets[module.id-1];card.querySelector(".module-info")?.append(preview);
   }
-  const cta=card.querySelector(".module-cta .button.primary");
+  const meta=card.querySelector(".module-meta");if(meta&&!meta.querySelector(".xp-tag")){const xp=document.createElement("span");xp.className="tag xp-tag";xp.textContent="+"+module.xp+" XP";meta.append(xp)}\n  const cta=card.querySelector(".module-cta .button.primary");
   if(active&&cta){cta.innerHTML='Practice this module <span aria-hidden="true">→</span> <kbd>↵</kbd>'}
  });
 }
