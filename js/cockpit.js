@@ -49,7 +49,8 @@ function decorateEditors(){
   const gutter=document.createElement("div");gutter.className="editor-gutter";gutter.setAttribute("aria-hidden","true");
   const paint=()=>{const lines=Math.max(1,editor.value.split("\n").length);gutter.textContent=Array.from({length:lines},(_,i)=>String(i+1)).join("\n")};
   editor.before(shell);shell.append(gutter,editor);paint();
-  editor.addEventListener("input",paint);editor.addEventListener("scroll",()=>{gutter.scrollTop=editor.scrollTop});\n  const runButton=document.querySelector(editor.id==="lesson-code"?"#lesson-run":"#challenge-run");if(runButton&&!runButton.querySelector("kbd"))runButton.insertAdjacentHTML("beforeend",' <kbd>⌘↵</kbd>');
+  editor.addEventListener("input",paint);editor.addEventListener("scroll",()=>{gutter.scrollTop=editor.scrollTop});
+  const runButton=document.querySelector(editor.id==="lesson-code"?"#lesson-run":"#challenge-run");if(runButton&&!runButton.querySelector("kbd"))runButton.insertAdjacentHTML("beforeend",' <kbd>⌘↵</kbd>');
  });
 }
 function runActiveModule(){
