@@ -58,15 +58,19 @@ function runActiveModule(){
  document.querySelector('[data-module="'+id+'"]:not(:disabled)')?.click();
 }
 document.addEventListener("keydown",event=>{
- const editor=event.target instanceof HTMLTextAreaElement&&event.target.matches("textarea.code-editor");
- if(editor&&event.key==="Enter"&&(event.ctrlKey||event.metaKey)){event.preventDefault();const run=editor.id==="lesson-code"?document.querySelector("#lesson-run"):document.querySelector("#challenge-run");run?.click();return}
- if(event.altKey||event.ctrlKey||event.metaKey&&event.key!=="Enter")return;
- const target=event.target,typing=target instanceof HTMLElement&&(target.matches("input,textarea,select,[contenteditable=true]")||target.closest("dialog"));
+ const target=event.target instanceof Element?event.target:null;
+ const editorId=target?.id||"";
+ if((editorId==="lesson-code"||editorId==="challenge-code")&&(event.key==="Enter"||event.code==="Enter")&&(event.ctrlKey||event.metaKey)){
+  event.preventDefault();event.stopPropagation();
+  const run=document.querySelector(editorId==="lesson-code"?"#lesson-run":"#challenge-run");run?.click();return;
+ }
+ if(event.altKey||event.ctrlKey||event.metaKey)return;
+ const typing=target&&(target.matches("input,textarea,select,[contenteditable=true]")||target.closest("dialog"));
  if(!typing&&["1","2","3","4"].includes(event.key)){
   event.preventDefault();const tabs=["path","arena","stats","curriculum"];location.hash="#/"+tabs[Number(event.key)-1];
  }
  if(!typing&&activeTab()==="path"&&(event.key==="Enter"||event.key==="/")){event.preventDefault();runActiveModule()}
-});
+},true);
 const observer=new MutationObserver(()=>{updateHud();decoratePath();decorateEditors()});
 observer.observe(document.querySelector("#app"),{childList:true,subtree:true});
 window.addEventListener("storage",updateHud);
