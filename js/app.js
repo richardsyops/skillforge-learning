@@ -45,6 +45,7 @@ function renderPath(state){
   store.set(current=>({...recordAttempt(current,"module-"+activeId,passed),moduleResults:{...(current.moduleResults||{}),[activeId]:result}}));
  };
  $("#module-finish")?.addEventListener("click",()=>store.set(current=>completeModule(current,activeId)));
+}
 
 function openLesson(id){
  openLessonId=id;
@@ -52,7 +53,7 @@ function openLesson(id){
  if(!unlockedModuleIds(state).includes(id)&&!state.completedModules.includes(id)){toast("Complete the previous module to unlock this lesson.");return}
  if(!state.completedModules.includes(id)&&state.activeModule!==id)store.set(s=>({...s,activeModule:id}));
  $("#lesson-number").textContent="MODULE "+String(id).padStart(2,"0")+" · "+module.tag;
- $("#lesson-title").textContent=module.title;
+ $("#lesson-dialog-title").textContent=module.title;
  $("#lesson-content").innerHTML=`<div class="lesson-layout"><section><p class="concept-copy">${escapeHtml(module.concept)}</p><h3 class="eyebrow">KEY TAKEAWAYS</h3><ul class="takeaway-list">${module.takeaways.map(item=>`<li>${escapeHtml(item)}</li>`).join("")}</ul><div class="lesson-example">${escapeHtml(module.solution)}</div><p class="muted">Estimated time: ~${module.time} minutes · Reward: ${module.xp} XP</p></section><section><div class="editor-label"><span>YOUR JAVASCRIPT</span><span>ISOLATED TEST RUNNER</span></div><textarea class="code-editor" id="lesson-code" spellcheck="false" autocapitalize="off" autocomplete="off">${escapeHtml(module.starter)}</textarea><div class="button-row"><button class="button secondary" id="lesson-reset-code">Reset starter</button><button class="button primary" id="lesson-run">Run tests</button></div><div class="editor-label"><span>TEST RESULTS</span><span id="lesson-test-count">NOT RUN</span></div><div class="console" id="lesson-console" aria-live="polite">Your test output will appear here.</div><div class="test-results" id="lesson-results"></div><div id="lesson-complete-slot"></div></section></div>`;
  $("#lesson-reset-code").onclick=()=>{$("#lesson-code").value=module.starter;$("#lesson-console").textContent="Starter code restored.";$("#lesson-results").innerHTML="";$("#lesson-complete-slot").innerHTML=""};
  $("#lesson-run").onclick=async()=>{const button=$("#lesson-run");button.disabled=true;$("#lesson-console").textContent="Running in a restricted iframe…";$("#lesson-results").innerHTML="";$("#lesson-complete-slot").innerHTML="";const result=await runSandboxed($("#lesson-code").value,module.tests);button.disabled=false;const passed=result.kind==="skillforge-result"&&result.results.every(test=>test.passed);store.set(s=>recordAttempt(s,"module-"+id,passed));showTestResult(result,module.tests,"lesson");if(passed){store.set(s=>completeModule(s,id));$("#lesson-complete-slot").innerHTML=`<p class="success-note">All checks passed. ${state.completedModules.includes(id)?"This module is already complete.":"Module complete — "+module.xp+" XP earned."}</p><button class="button primary" id="module-finish">${id===6?"Finish learning path":"Complete Module & Unlock Next →"}</button>`;$("#module-finish").onclick=()=>{closeDialog("lesson-modal");if(id<6)openLesson(id+1);else{location.hash="#/stats";toast("Final project shipped. You completed the JavaScript Core path.")}}}};
