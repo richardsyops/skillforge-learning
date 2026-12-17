@@ -83,3 +83,19 @@ test("developer cockpit keyboard shortcuts navigate and launch the active module
  await expect(page).toHaveURL(/arena$/);
  await expect(page.locator("#challenge-run")).toContainText("⌘↵");
 });
+
+test("bento layout adapts from desktop rail to mobile tabs without horizontal overflow",async({page})=>{
+ await page.goto("/#/path");
+ await page.setViewportSize({width:1440,height:1000});
+ await expect(page.locator(".icon-rail")).toBeVisible();
+ const desktopColumns=await page.locator(".workbench-grid").evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").length);
+ expect(desktopColumns).toBe(3);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+ await page.setViewportSize({width:390,height:844});
+ await expect(page.locator(".icon-rail")).toBeHidden();
+ await expect(page.locator(".tabs")).toBeVisible();
+ await expect(page.locator("#theme-toggle-mobile")).toBeVisible();
+ const mobileColumns=await page.locator(".workbench-grid").evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(" ").length);
+ expect(mobileColumns).toBe(1);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
+});
