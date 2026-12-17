@@ -203,3 +203,5 @@ html,body{overflow-x:clip}
 .track-select-wrap label{flex:0 1 auto}
 .track-select{min-width:0;width:auto;max-width:100%;flex:1 1 145px;padding:6px 6px;font-size:9px}
 @media(max-width:420px){.track-select{padding:6px 5px;font-size:8px}}
+
+@media(max-width:420px){.topbar-actions .level-chip{display:none}.topbar-actions{gap:3px}}
