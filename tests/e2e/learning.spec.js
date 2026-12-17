@@ -70,3 +70,16 @@ test("curriculum lesson deep links open the intended workspace",async({page})=>{
  await page.locator("#lesson-run").click();
  await expect(page.locator("#lesson-complete-slot .success-note")).toContainText("140 XP earned");
 });
+
+test("developer cockpit keyboard shortcuts navigate and run challenge tests",async({page})=>{
+ await page.goto("/#/path");
+ await expect(page.locator("#hud-level")).toHaveText("LVL 1");
+ await expect(page.locator("#hud-xp")).toHaveText("220 XP");
+ await page.keyboard.press("3");
+ await expect(page).toHaveURL(/#\\/stats$/);
+ await page.keyboard.press("2");
+ await expect(page).toHaveURL(/#\\/arena$/);
+ await page.locator("#challenge-code").fill("function keepLarge(numbers) { return numbers.filter(number => number > 10); }");
+ await page.locator("#challenge-code").press("Control+Enter");
+ await expect(page.locator("#challenge-test-count")).toContainText("3/3 PASSED");
+});
