@@ -61,6 +61,7 @@ function runActiveModule(){
 document.addEventListener("keydown",event=>{
  const target=event.target instanceof Element?event.target:null;
  const editorId=target?.id||"";
+ document.documentElement.dataset.lastEditorKey=[editorId,event.key,event.code,event.ctrlKey,event.metaKey].join("|");
  if((editorId==="lesson-code"||editorId==="challenge-code")&&(event.key==="Enter"||event.code==="Enter"||event.keyCode===13)&&(event.ctrlKey||event.metaKey||event.getModifierState?.("Control")||event.getModifierState?.("Meta"))){
   event.preventDefault();event.stopPropagation();
   const run=document.querySelector(editorId==="lesson-code"?"#lesson-run":"#challenge-run");run?.click();return;
