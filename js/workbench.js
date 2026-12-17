@@ -8,12 +8,22 @@ const snippets = [
 ];
 const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function snippetMarkup(value) {
-  return esc(value).split("\n").map((line,index) => {
-    let html=line.replace(/\b(const|let|function|return|if)\b/g,'<span class="syntax-key">$1</span>')
-      .replace(/("[^"]*"|'[^']*')/g,'<span class="syntax-string">$1</span>')
-      .replace(/\b\d+\b/g,'<span class="syntax-number">$&</span>');
-    const comment=html.indexOf("//");
-    if(comment>=0)html=html.slice(0,comment)+'<span class="syntax-comment">'+html.slice(comment)+'</span>';
+  const tokenPattern = /(\/\/.*|"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'|\\b(?:const|let|function|return|if)\\b|\\b\\d+\\b)/g;
+  return String(value).split("\n").map((line,index) => {
+    let html = "";
+    let cursor = 0;
+    for (const match of line.matchAll(tokenPattern)) {
+      const token = match[0];
+      const start = match.index;
+      html += esc(line.slice(cursor, start));
+      const safeToken = esc(token);
+      if (token.startsWith("//")) html += '<span class="syntax-comment">' + safeToken + '</span>';
+      else if (token.startsWith('"') || token.startsWith("'")) html += '<span class="syntax-string">' + safeToken + '</span>';
+      else if (/^\\d+$/.test(token)) html += '<span class="syntax-number">' + safeToken + '</span>';
+      else html += '<span class="syntax-key">' + safeToken + '</span>';
+      cursor = start + token.length;
+    }
+    html += esc(line.slice(cursor));
     return '<span class="snippet-line"><i>'+(index+1)+'</i><code>'+html+'</code></span>';
   }).join("");
 }
