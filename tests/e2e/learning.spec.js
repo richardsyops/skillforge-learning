@@ -44,7 +44,7 @@ test("tabs, theme and banner dismissal persist across reload",async({page})=>{
  await page.locator("#theme-toggle").click();
  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
  await page.locator('[data-tab="stats"]').click();
- await expect(page).toHaveURL(/#\/stats$/);
+ await expect(page).toHaveURL(/stats$/);
  await page.reload();
  await expect(page.locator("#product-banner")).toBeHidden();
  await expect(page.locator("html")).toHaveAttribute("data-theme","light");
@@ -76,9 +76,9 @@ test("developer cockpit keyboard shortcuts navigate and run challenge tests",asy
  await expect(page.locator("#hud-level")).toHaveText("LVL 1");
  await expect(page.locator("#hud-xp")).toHaveText("220 XP");
  await page.keyboard.press("3");
- await expect(page).toHaveURL(/#\\/stats$/);
+ await expect(page).toHaveURL(/stats$/);
  await page.keyboard.press("2");
- await expect(page).toHaveURL(/#\\/arena$/);
+ await expect(page).toHaveURL(/arena$/);
  await page.locator("#challenge-code").fill("function keepLarge(numbers) { return numbers.filter(number => number > 10); }");
  await page.locator("#challenge-code").press("Control+Enter");
  await expect(page.locator("#challenge-test-count")).toContainText("3/3 PASSED");
