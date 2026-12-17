@@ -49,7 +49,7 @@ function decorateEditors(){
   const gutter=document.createElement("div");gutter.className="editor-gutter";gutter.setAttribute("aria-hidden","true");
   const paint=()=>{const lines=Math.max(1,editor.value.split("\n").length);gutter.textContent=Array.from({length:lines},(_,i)=>String(i+1)).join("\n")};
   editor.before(shell);shell.append(gutter,editor);paint();
-  editor.addEventListener("input",paint);editor.addEventListener("scroll",()=>{gutter.scrollTop=editor.scrollTop});
+  editor.addEventListener("input",paint);editor.addEventListener("scroll",()=>{gutter.scrollTop=editor.scrollTop});\n  const runButton=document.querySelector(editor.id==="lesson-code"?"#lesson-run":"#challenge-run");if(runButton&&!runButton.querySelector("kbd"))runButton.insertAdjacentHTML("beforeend",' <kbd>⌘↵</kbd>');
  });
 }
 function runActiveModule(){
@@ -60,7 +60,7 @@ function runActiveModule(){
 document.addEventListener("keydown",event=>{
  const target=event.target instanceof Element?event.target:null;
  const editorId=target?.id||"";
- if((editorId==="lesson-code"||editorId==="challenge-code")&&(event.key==="Enter"||event.code==="Enter")&&(event.ctrlKey||event.metaKey)){
+ if((editorId==="lesson-code"||editorId==="challenge-code")&&(event.key==="Enter"||event.code==="Enter"||event.keyCode===13)&&(event.ctrlKey||event.metaKey||event.getModifierState?.("Control")||event.getModifierState?.("Meta"))){
   event.preventDefault();event.stopPropagation();
   const run=document.querySelector(editorId==="lesson-code"?"#lesson-run":"#challenge-run");run?.click();return;
  }
