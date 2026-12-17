@@ -108,6 +108,7 @@ test("starter preview syntax tokens render as markup without leaking class attri
  await page.goto("/#/path");
  const preview=page.locator(".active-snippet");
  await expect(preview.locator(".syntax-key")).toHaveText(["const","const"]);
+ await expect(preview.locator(".syntax-key").first()).toHaveAttribute("class","syntax-key");
  await expect(preview.locator(".syntax-string")).toHaveText('"Coder"');
  await expect(preview.locator(".syntax-number")).toHaveText("1");
  await expect(preview.locator(".syntax-comment")).toContainText("// Ready to compile...");
