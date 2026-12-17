@@ -73,6 +73,9 @@ test("curriculum lesson deep links open the intended workspace",async({page})=>{
 
 test("developer cockpit keyboard shortcuts navigate and launch the active module",async({page})=>{
  await page.goto("/#/path");
+ await page.locator("#lesson-code").fill("function calculateTotal(price, quantity) { return price * quantity; }");
+ await page.locator("#lesson-code").press("Control+Enter");
+ await expect(page.locator("#lesson-test-count")).toHaveText("3/3 PASSED");
  await expect(page.locator("#hud-level")).toHaveText("LVL 1");
  await expect(page.locator("#hud-xp")).toHaveText("220 XP");
  await page.keyboard.press("Enter");
