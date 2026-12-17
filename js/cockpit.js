@@ -44,13 +44,22 @@ function decoratePath(){
 }
 function decorateEditors(){
  document.querySelectorAll("textarea.code-editor").forEach(editor=>{
-  if(editor.parentElement?.classList.contains("editor-shell"))return;
-  const shell=document.createElement("div");shell.className="editor-shell";
-  const gutter=document.createElement("div");gutter.className="editor-gutter";gutter.setAttribute("aria-hidden","true");
+  let shell=editor.parentElement;
+  if(!shell?.classList.contains("editor-shell")){
+   shell=document.createElement("div");shell.className="editor-shell";
+   const gutter=document.createElement("div");gutter.className="editor-gutter";gutter.setAttribute("aria-hidden","true");
+   editor.before(shell);shell.append(gutter,editor);
+  }
+  const gutter=shell.querySelector(".editor-gutter");
   const paint=()=>{const lines=Math.max(1,editor.value.split("\n").length);gutter.textContent=Array.from({length:lines},(_,i)=>String(i+1)).join("\n")};
-  editor.before(shell);shell.append(gutter,editor);paint();
-  editor.addEventListener("input",paint);editor.addEventListener("scroll",()=>{gutter.scrollTop=editor.scrollTop});
-  const runButton=document.querySelector(editor.id==="lesson-code"?"#lesson-run":"#challenge-run");if(runButton&&!runButton.querySelector("kbd"))runButton.insertAdjacentHTML("beforeend",' <kbd>⌘↵</kbd>');
+  if(!editor.dataset.gutterReady){
+   editor.dataset.gutterReady="true";
+   editor.addEventListener("input",paint);
+   editor.addEventListener("scroll",()=>{gutter.scrollTop=editor.scrollTop});
+  }
+  paint();
+  const runButton=document.querySelector(editor.id==="lesson-code"?"#lesson-run":"#challenge-run");
+  if(runButton&&!runButton.querySelector("kbd"))runButton.insertAdjacentHTML("beforeend",' <kbd>⌘↵</kbd>');
  });
 }
 function runActiveModule(){
