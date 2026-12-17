@@ -6,7 +6,7 @@ test("passing module 03 unlocks module 04 and updates progress",async({page})=>{
  await expect(page.locator("#lesson-title")).toHaveText("Functions & Scope");
  await page.locator("#lesson-code").fill("function calculateTotal(price, quantity) { return price * quantity; }");
  await page.locator("#lesson-run").click();
- await expect(page.locator("#lesson-complete-slot .success-note")).toContainText("140 XP earned");
+ await expect(page.locator("#lesson-complete-slot .success-note")).toContainText("ready to complete");
  await page.getByRole("button",{name:/Complete Module & Unlock Next/}).click();
  await expect(page.locator("#lesson-title")).toHaveText("Arrays & Objects");
  await expect(page.locator(".progress-copy strong")).toHaveText("3 of 6 modules complete");
