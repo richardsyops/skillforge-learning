@@ -64,7 +64,7 @@ test("preview tracks are selectable and persist without changing core progress",
 
 test("curriculum lesson deep links open the intended workspace",async({page})=>{
  await page.goto("/#/lesson/3");
- await expect(page.locator("#lesson-workbench")).toBeVisible();
+ await expect(page.locator("#lesson-modal")).toBeVisible();
  await expect(page.locator("#lesson-dialog-title")).toHaveText("Functions & Scope");
  await page.locator("#lesson-code").fill("function calculateTotal(price, quantity) { return price * quantity; }");
  await page.locator("#lesson-run").click();
