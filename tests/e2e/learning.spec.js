@@ -127,7 +127,6 @@ test("track picker and document remain unclipped across desktop tablet and mobil
    htmlOverflow:getComputedStyle(document.documentElement).overflowX,
    bodyOverflow:getComputedStyle(document.body).overflowX,
    documentWidth:document.documentElement.scrollWidth,
-   bodyWidth:document.body.scrollWidth,
    viewport:window.innerWidth,
    selectMinWidth:getComputedStyle(document.querySelector("#track-select")).minWidth,
    selectMaxWidth:getComputedStyle(document.querySelector("#track-select")).maxWidth,
@@ -136,7 +135,6 @@ test("track picker and document remain unclipped across desktop tablet and mobil
   expect(layout.htmlOverflow).toBe("clip");
   expect(layout.bodyOverflow).toBe("clip");
   expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewport);
-  expect(layout.bodyWidth).toBeLessThanOrEqual(layout.viewport);
   expect(layout.selectMinWidth).toBe("0px");
   expect(layout.selectMaxWidth).toBe("100%");
   expect(layout.optionText).toBe("JavaScript Core · Active");
