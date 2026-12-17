@@ -1,12 +1,14 @@
 import {modules,tracks,challenges,achievements} from "./data.js";
 import {createStore,progressPercent,unlockedModuleIds,completeModule,solveChallenge,recordAttempt} from "./store.js";
 import {runSandboxed} from "./runner.js";
+import {workbenchMarkup} from "./workbench.js";
 
 const store=createStore();store.hydrateTheme();
 const app=document.querySelector("#app");
 const $=selector=>document.querySelector(selector);
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 let activeChallenge=challenges[0].id;
+let lessonDrafts={};
 let openLessonId=null;
 let toastTimer;
 function toast(message){let node=$(".toast");if(!node){node=document.createElement("div");node.className="toast";node.setAttribute("role","status");document.body.append(node)}node.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>node.remove(),2600)}
@@ -27,16 +29,23 @@ function renderPath(state){
   $("#return-core").onclick=()=>store.set(s=>({...s,track:"javascript"}));
   return;
  }
- const cards=modules.map(module=>{
-  const done=state.completedModules.includes(module.id),available=unlocked.includes(module.id),active=!done&&available;
-  const status=done?"Completed":active?"In progress":"Locked";
-  const cta=done?"<button class=\"button secondary\" data-module=\""+module.id+"\">Review lesson ↗</button>":active?"<button class=\"button primary\" data-module=\""+module.id+"\">Practice this module →</button>":"<button class=\"button secondary\" disabled>Locked</button>";
-  return "<article class=\"module-card "+(done?"completed":active?"active":"locked")+"\"><div class=\"module-index\">"+(done?"✓":String(module.id).padStart(2,"0")+(available?"":" 🔒"))+"</div><div class=\"module-info\"><h3>"+escapeHtml(module.title)+"</h3><p>"+escapeHtml(module.summary)+"</p><div class=\"module-meta\"><span class=\"tag\">"+module.tag+"</span><span class=\"time-tag\">~"+module.time+" mins</span><span class=\"status-tag\">"+status+"</span></div></div><div class=\"module-cta\"><span class=\"status-line\">"+(done?"Ready to review":active?"Next up":"Complete the previous module")+"</span>"+cta+"</div></article>";
- }).join("");
- app.innerHTML=pageHead("YOUR LEARNING PATH","Pick up where you left off","Build your JavaScript foundation one practical module at a time.")+progressBlock(state)+picker+"<div class=\"module-list\">"+cards+"</div><div class=\"path-footer\"><p>Ready for an extra rep? Standalone challenges are optional and earn additional XP.</p><a class=\"button outline\" href=\"#/arena\">Enter challenge arena →</a></div>";
- app.querySelectorAll("[data-module]").forEach(button=>button.addEventListener("click",()=>openLesson(Number(button.dataset.module))));
- $("#track-select").addEventListener("change",event=>store.set(s=>({...s,track:event.target.value})));
-}
+ app.innerHTML=workbenchMarkup(state,modules,tracks,unlockedModuleIds,progressPercent,lessonDrafts);
+ app.querySelectorAll("[data-module]").forEach(button=>button.addEventListener("click",()=>store.set(current=>({...current,activeModule:Number(button.dataset.module)}))));
+ $("#track-select").addEventListener("change",event=>store.set(current=>({...current,track:event.target.value})));
+ const activeId=state.activeModule||1;
+ const activeModule=modules.find(module=>module.id===activeId)||modules[0];
+ const editor=$("#lesson-code");
+ editor.addEventListener("input",()=>{lessonDrafts[activeId]=editor.value;});
+ $("#lesson-reset-code").onclick=()=>{delete lessonDrafts[activeId];editor.value=activeModule.starter;$("#lesson-console").textContent="Starter code restored.";$("#lesson-results").innerHTML="";};
+ $("#lesson-run").onclick=async()=>{
+  const button=$("#lesson-run"),code=editor.value;
+  lessonDrafts[activeId]=code;button.disabled=true;$("#lesson-console").textContent="Running in a restricted iframe…";
+  const result=await runSandboxed(code,activeModule.tests);
+  const passed=result.kind==="skillforge-result"&&result.results.every(test=>test.passed);
+  store.set(current=>({...recordAttempt(current,"module-"+activeId,passed),moduleResults:{...(current.moduleResults||{}),[activeId]:result}}));
+ };
+ $("#module-finish")?.addEventListener("click",()=>store.set(current=>completeModule(current,activeId)));
+
 function openLesson(id){
  openLessonId=id;
  const state=store.getState();const module=modules.find(item=>item.id===id);if(!module)return;
@@ -99,6 +108,7 @@ function render(){
  $("#theme-toggle").textContent=state.theme==="dark"?"☼":"☾";
  $("#product-banner").classList.toggle("hidden",state.bannerDismissed);
  document.querySelectorAll("[data-tab]").forEach(tab=>{if(tab.dataset.tab===currentRoute())tab.setAttribute("aria-current","page");else tab.removeAttribute("aria-current")});
+ document.querySelectorAll("[data-rail]").forEach(tab=>{if(tab.dataset.rail===currentRoute())tab.setAttribute("aria-current","page");else tab.removeAttribute("aria-current")});
  const route=currentRoute();
  if(new URLSearchParams(location.search).has("proof")){renderPublicProfile();return}
  if(route.startsWith("lesson/")){renderCurriculum(state);const id=Number(route.split("/")[1]);if(!$("#lesson-modal").open||openLessonId!==id)openLesson(id);return}
