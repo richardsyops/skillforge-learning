@@ -66,7 +66,7 @@ document.addEventListener("keydown",event=>{
   const run=document.querySelector(editorId==="lesson-code"?"#lesson-run":"#challenge-run");run?.click();return;
  }
  if(event.altKey||event.ctrlKey||event.metaKey)return;
- const typing=target&&(target.matches("input,textarea,select,[contenteditable=true]")||target.closest("dialog"));
+ const typing=target&&(target.matches("input,textarea,select,[contenteditable=true]")||target.closest("dialog[open]"));
  if(!typing&&["1","2","3","4"].includes(event.key)){
   event.preventDefault();const tabs=["path","arena","stats","curriculum"];location.hash="#/"+tabs[Number(event.key)-1];
  }
