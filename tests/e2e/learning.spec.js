@@ -59,7 +59,7 @@ test("preview tracks are selectable and persist without changing core progress",
  await expect(page.locator("#track-select")).toHaveValue("dom");
  await expect(page.getByRole("heading",{name:"DOM Mastery curriculum preview"})).toBeVisible();
  await page.locator("#track-select").selectOption("javascript");
- await expect(page.getByRole("heading",{name:"Variables & Values"})).toBeVisible();
+ await expect(page.getByRole("heading",{name:"Functions & Scope"})).toBeVisible();
 });
 
 test("curriculum lesson deep links open the intended workspace",async({page})=>{
