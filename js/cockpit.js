@@ -21,7 +21,7 @@ function updateHud(){
 function decoratePath(){
  const list=document.querySelector(".module-list");if(!list)return;
  const state=readState(),done=Array.isArray(state.completedModules)?state.completedModules.length:0;
- list.style.setProperty("--completed-count",done);
+ list.style.setProperty("--completed-count",done);list.style.setProperty("--completed-progress",(done/6*100)+"%");
  if(!list.previousElementSibling?.classList.contains("path-terminal")){
   const terminal=document.createElement("div");terminal.className="path-terminal";
   terminal.innerHTML='<code>~/tracks/javascript-core/'+String(state.activeModule||1).padStart(2,"0")+'-'+(modules[(state.activeModule||1)-1]?.title||"variables").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+'</code><span>01—06 / CORE PIPELINE</span>';
