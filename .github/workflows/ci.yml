@@ -1,4 +1,5 @@
 name: SkillForge CI
+# Starter-preview token and responsive-overflow regression coverage
 on:
   push:
     branches: [main]
