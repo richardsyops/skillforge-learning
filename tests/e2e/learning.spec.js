@@ -102,3 +102,42 @@ test("bento layout adapts from desktop rail to mobile tabs without horizontal ov
  expect(mobileColumns).toBe(1);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBeTruthy();
 });
+
+
+test("starter preview syntax tokens render as markup without leaking class attributes",async({page})=>{
+ await page.goto("/#/path");
+ const preview=page.locator(".active-snippet");
+ await expect(preview.locator(".syntax-key")).toHaveText(["const","const"]);
+ await expect(preview.locator(".syntax-string")).toHaveText('"Coder"');
+ await expect(preview.locator(".syntax-number")).toHaveText("1");
+ await expect(preview.locator(".syntax-comment")).toContainText("// Ready to compile...");
+ const previewText=await preview.innerText();
+ expect(previewText).not.toContain("syntax-key");
+ expect(previewText).not.toContain('class="');
+ expect(await preview.locator("code").evaluate(node=>node.innerHTML)).not.toContain("&gt;const");
+});
+
+test("track picker and document remain unclipped across desktop tablet and mobile widths",async({page})=>{
+ await page.goto("/#/path");
+ for(const width of [1440,1024,768,620,390,320]){
+  await page.setViewportSize({width,height:900});
+  await expect(page.locator("#track-select")).toBeVisible();
+  const layout=await page.evaluate(()=>({
+   htmlOverflow:getComputedStyle(document.documentElement).overflowX,
+   bodyOverflow:getComputedStyle(document.body).overflowX,
+   documentWidth:document.documentElement.scrollWidth,
+   bodyWidth:document.body.scrollWidth,
+   viewport:window.innerWidth,
+   selectMinWidth:getComputedStyle(document.querySelector("#track-select")).minWidth,
+   selectMaxWidth:getComputedStyle(document.querySelector("#track-select")).maxWidth,
+   optionText:document.querySelector("#track-select").selectedOptions[0].textContent
+  }));
+  expect(layout.htmlOverflow).toBe("clip");
+  expect(layout.bodyOverflow).toBe("clip");
+  expect(layout.documentWidth).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.bodyWidth).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.selectMinWidth).toBe("0px");
+  expect(layout.selectMaxWidth).toBe("100%");
+  expect(layout.optionText).toBe("JavaScript Core · Active");
+ }
+});
