@@ -100,3 +100,16 @@ test("unknown or malformed workbench results are discarded",()=>{
  const state=normalizeState({...freshState(),moduleResults:{"99":{kind:"skillforge-result",results:[],logs:[]},"3":{kind:"skillforge-result",results:[],logs:[]}}});
  assert.deepEqual(state.moduleResults,{});
 });
+
+
+test("module five teaches the string operations its assessment actually verifies",()=>{
+ const lesson=modules.find(module=>module.id===5);
+ assert.equal(lesson.title,"Strings & Text");
+ assert.match(lesson.concept,/trim/);
+ assert.equal(lesson.tests.length,3);
+});
+
+test("legacy DOM Builder achievement unlock migrates to String Crafter",()=>{
+ const state=normalizeState({...freshState(),unlockedAchievements:["dom-builder"]});
+ assert.deepEqual(state.unlockedAchievements,["string-crafter"]);
+});
