@@ -3,7 +3,7 @@ const snippets = [
 'if (score >= 50) {\n  return "pass";\n}',
 'function calculateTotal(price, quantity) {\n  return price * quantity;\n}',
 'const selected = numbers.filter(n => n > 10);\nreturn selected;',
-'const heading = document.querySelector("h1");\nheading.textContent = "Hello";',
+'const cleanName = name.trim();\nreturn `Hello, ${cleanName}!`;',
 'function summarizeTasks(tasks) {\n  // Ship a tested result\n}'
 ];
 const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -49,7 +49,7 @@ export function workbenchMarkup(state, modules, tracks, unlockedModuleIds, progr
   const logs=result?.logs?.length?esc(result.logs.join("\n")):result?(passed?"All test cases passed.":"Review the failed checks and run again."):"Run your code to inspect console output and automated checks.";
   const testPercent=result?.results?.length?Math.round(result.results.filter(t=>t.passed).length/result.results.length*100):0;
   const doneCount=completed.length,percent=progressPercent(state),xp=Number(state.xp)||0;
-  const readiness=[{name:"Foundations",ids:[1,2]},{name:"Control Flow & Logic",ids:[3,4]},{name:"DOM & Shipped App",ids:[5,6]}].map(item=>({name:item.name,value:Math.round(item.ids.filter(id=>completed.includes(id)).length/item.ids.length*100)}));
+  const readiness=[{name:"Foundations",ids:[1,2]},{name:"Control Flow & Logic",ids:[3,4]},{name:"Strings & Shipped App",ids:[5,6]}].map(item=>({name:item.name,value:Math.round(item.ids.filter(id=>completed.includes(id)).length/item.ids.length*100)}));
   const ring=2*Math.PI*43,offset=ring-(ring*percent/100);
   const stageBuild=Boolean(result),stageShip=completed.includes(active.id);
   const snippet=snippetMarkup(snippets[active.id-1]);
