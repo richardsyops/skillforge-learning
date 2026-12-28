@@ -141,3 +141,15 @@ test("track picker and document remain unclipped across desktop tablet and mobil
   expect(layout.optionText).toBe("JavaScript Core · Active");
  }
 });
+
+test("sandbox terminates an infinite loop and reports a timeout",async({page})=>{
+ await page.goto("/");
+ const result=await page.evaluate(async()=>{
+  const {runSandboxed}=await import("/js/runner.js");
+  return runSandboxed("function spinForever() { while (true) {} }",[
+   {name:"never completes",args:[],expected:true}
+  ],{timeout:1000});
+ });
+ expect(result.kind).toBe("skillforge-timeout");
+ expect(result.error).toContain("timed out");
+});
