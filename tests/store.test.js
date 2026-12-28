@@ -83,3 +83,8 @@ test("malformed state roots and attempt arrays fall back safely",()=>{
  const state=normalizeState({completedModules:[],attempts:[1,2],solvedChallenges:[],unlockedAchievements:[]});
  assert.deepEqual(state.attempts,{});
 });
+
+test("valid local activity dates survive state normalization",()=>{
+ const state=normalizeState({...freshState(),lastActiveDate:"2026-12-14"});
+ assert.equal(state.lastActiveDate,"2026-12-14");
+});
