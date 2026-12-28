@@ -1,4 +1,5 @@
 import test from "node:test";
+import {modules} from "../js/data.js";
 import assert from "node:assert/strict";
 import {createStore,STORAGE_KEY,THEME_KEY,completeModule,progressPercent,unlockedModuleIds,solveChallenge,refreshAchievements,touchStreak,normalizeState,freshState} from "../js/store.js";
 class MemoryStorage{constructor(){this.data=new Map()}getItem(key){return this.data.has(key)?this.data.get(key):null}setItem(key,value){this.data.set(key,String(value))}removeItem(key){this.data.delete(key)}}
@@ -87,4 +88,15 @@ test("malformed state roots and attempt arrays fall back safely",()=>{
 test("valid local activity dates survive state normalization",()=>{
  const state=normalizeState({...freshState(),lastActiveDate:"2026-12-14"});
  assert.equal(state.lastActiveDate,"2026-12-14");
+});
+
+test("verified workbench results survive state normalization",()=>{
+ const module=modules.find(item=>item.id===3);
+ const result={kind:"skillforge-result",results:module.tests.map(item=>({name:item.name,passed:true,actual:"ok"})),logs:["All checks passed."]};
+ const state=normalizeState({...freshState(),moduleResults:{"3":result}});
+ assert.deepEqual(state.moduleResults["3"],result);
+});
+test("unknown or malformed workbench results are discarded",()=>{
+ const state=normalizeState({...freshState(),moduleResults:{"99":{kind:"skillforge-result",results:[],logs:[]},"3":{kind:"skillforge-result",results:[],logs:[]}}});
+ assert.deepEqual(state.moduleResults,{});
 });
