@@ -48,7 +48,7 @@ export function normalizeState(raw){
   solvedChallenges,
   xp:Number.isFinite(raw.xp)?Math.max(0,Math.floor(raw.xp)):0,
   streak:Number.isInteger(raw.streak)?Math.max(0,raw.streak):0,
-  lastActiveDate:typeof raw.lastActiveDate==="string"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(raw.lastActiveDate)?raw.lastActiveDate:null,
+  lastActiveDate:typeof raw.lastActiveDate==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(raw.lastActiveDate)?raw.lastActiveDate:null,
   unlockedAchievements,
   theme:raw.theme==="light"?"light":"dark",
   bannerDismissed:raw.bannerDismissed===true,
