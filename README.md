@@ -33,7 +33,7 @@ Progress, attempts, streak, achievements and theme are stored in localStorage. T
 
 ## Scope
 
-JavaScript Core is the active track. DOM Mastery and TypeScript Basics are labelled previews until their lesson content and assessments are authored.
+JavaScript Core is the active track and covers variables, control flow, functions, arrays, strings and a final mini-project. DOM Mastery and TypeScript Basics remain labelled previews until their lesson content and assessments are authored.
 
 ## Developer workbench
 
