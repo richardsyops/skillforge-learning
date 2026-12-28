@@ -40,6 +40,19 @@ export function normalizeState(raw){
    if(validAttemptKeys.has(key)&&Number.isInteger(count)&&count>=0)attempts[key]=count;
   });
  }
+ const moduleResults={};
+ if(raw.moduleResults&&typeof raw.moduleResults==="object"&&!Array.isArray(raw.moduleResults)){
+  Object.entries(raw.moduleResults).forEach(([id,result])=>{
+   const module=modules.find(item=>String(item.id)===id);
+   if(!module||!result||typeof result!=="object"||Array.isArray(result))return;
+   const logs=Array.isArray(result.logs)?result.logs.filter(line=>typeof line==="string").slice(0,100):[];
+   if(result.kind==="skillforge-result"&&Array.isArray(result.results)&&result.results.length===module.tests.length&&result.results.every((item,index)=>item&&typeof item.name==="string"&&item.name===module.tests[index].name&&typeof item.passed==="boolean"&&(item.actual===undefined||typeof item.actual==="string")&&(item.error===undefined||typeof item.error==="string"))){
+    moduleResults[id]={kind:"skillforge-result",results:result.results.map(item=>({name:item.name,passed:item.passed,...(typeof item.actual==="string"?{actual:item.actual}:{}),...(typeof item.error==="string"?{error:item.error}:{})})),logs};
+   }else if(["skillforge-error","skillforge-timeout"].includes(result.kind)&&typeof result.error==="string"){
+    moduleResults[id]={kind:result.kind,error:result.error.slice(0,500),logs};
+   }
+  });
+ }
 
  return {
   ...base,
@@ -53,6 +66,7 @@ export function normalizeState(raw){
   theme:raw.theme==="light"?"light":"dark",
   bannerDismissed:raw.bannerDismissed===true,
   attempts,
+  moduleResults,
   track:["javascript","dom","typescript"].includes(raw.track)?raw.track:"javascript",
   createdAt:typeof raw.createdAt==="string"&&!Number.isNaN(Date.parse(raw.createdAt))?raw.createdAt:base.createdAt,
   ...(typeof raw.lastAttemptPassed==="boolean"?{lastAttemptPassed:raw.lastAttemptPassed}:{})
