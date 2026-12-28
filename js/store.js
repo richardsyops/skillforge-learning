@@ -27,8 +27,9 @@ export function normalizeState(raw){
  const solvedChallenges=Array.isArray(raw.solvedChallenges)
   ?[...new Set(raw.solvedChallenges.filter(id=>validChallengeIds.includes(id)))]
   :[];
+ const achievementAliases={"dom-builder":"string-crafter"};
  const unlockedAchievements=Array.isArray(raw.unlockedAchievements)
-  ?[...new Set(raw.unlockedAchievements.filter(id=>validAchievementIds.includes(id)))]
+  ?[...new Set(raw.unlockedAchievements.map(id=>achievementAliases[id]||id).filter(id=>validAchievementIds.includes(id)))]
   :[];
  const validAttemptKeys=new Set([
   ...modules.map(module=>"module-"+module.id),
